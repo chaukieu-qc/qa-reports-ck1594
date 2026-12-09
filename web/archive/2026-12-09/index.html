@@ -1,0 +1,191 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo Web Galaxy Play</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--bad:#c62828;--ok:#2e7d32;--acc:#0b5ed7}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--mut:#aaa;--line:#333;--bad:#ef5350;--ok:#66bb6a;--acc:#6ea8fe}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:16px}
+a{color:var(--acc)}h1{font-size:22px}h2{font-size:17px;margin-top:28px}h3{font-size:15px;margin-top:20px}.mut{color:var(--mut)}
+h2.suite{font-size:19px;border-top:3px solid var(--acc);padding-top:14px;margin-top:40px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.kpi b{font-size:22px;display:block}.bad{color:var(--bad)}.ok{color:var(--ok)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mut)}
+.case{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.case th{width:90px}summary{cursor:pointer}
+img{max-width:100%;border:1px solid var(--line);margin-top:8px}code{word-break:break-all}
+</style></head><body>
+<h1>Hồi quy Web Galaxy Play</h1>
+<p class="mut">Galaxy Play Web (sandbox) · Playwright 1.65.1 · 18:35:48 9/12/2026</p>
+<h2>Tổng quan (3 bộ test case)</h2>
+<table><tr><th>Bộ test case</th><th>Tổng</th><th>Qua</th><th>Đỏ</th><th>Bỏ qua</th></tr><tr><td><a href="#ONBOARD">Bộ 1 · Đăng ký / Đăng nhập (ONBOARD)</a></td><td>73</td><td class="ok">62</td><td class="bad">11</td><td>0</td></tr><tr><td><a href="#PLAY">Bộ 2 · Phát phim theo quyền xem gói (PLAY)</a></td><td>31</td><td class="ok">31</td><td class="bad">0</td><td>0</td></tr><tr><td><a href="#PAY">Bộ 3 · Thanh toán SVOD/TVOD - đã đăng nhập (PAY)</a></td><td>29</td><td class="ok">20</td><td class="bad">1</td><td>8</td></tr></table>
+
+<section id="ONBOARD">
+<h2 class="suite">Bộ 1 · Đăng ký / Đăng nhập (ONBOARD)</h2>
+<p class="mut">Nguồn: Confluence QT - TC Đăng ký/Đăng nhập bằng SĐT (Web - UE-18884)</p>
+<div class="kpi"><div><b class="ok">62</b>Qua</div><div><b class="bad">11</b>Đỏ</div><div><b>0</b>Hạ tầng</div><div><b>0</b>Bỏ qua</div><div><b>0</b>Chưa làm / N/A</div></div>
+<h3>Theo nhóm</h3>
+<table><tr><td>SSO Google</td><td>11/11</td><td>ổn định</td></tr><tr><td>Entry point</td><td>4/4</td><td>ổn định</td></tr><tr><td>Quên mật khẩu</td><td>9/11</td><td>2 case fail</td></tr><tr><td>Galaxy Kids</td><td>4/5</td><td>1 case fail</td></tr><tr><td>Đăng nhập</td><td>5/5</td><td>ổn định</td></tr><tr><td>Thanh toán</td><td>18/26</td><td>8 case fail</td></tr><tr><td>Đăng ký</td><td>11/11</td><td>ổn định</td></tr></table>
+<h3>Case đỏ (11) – web khác test case</h3>
+
+<details class="case">
+  <summary><b>ONBOARD-FORGOT-09</b> – mã EmailOTP cũ bị vô hiệu hoá sau khi nhấn 'Gửi lại'</summary>
+  <table>
+    <tr><th>Step</th><td>Step 1: Nhấn 'Gửi lại' để nhận mã OTP mới</td></tr>
+    <tr><th>Expected</th><td>hiển thị &quot;button&quot;</td></tr>
+    <tr><th>Actual</th><td>disabled</td></tr>
+    <tr><th>Locator</th><td><code>getByRole('button', { name: /Gửi lại/ })</code></td></tr>
+  </table>
+  <a href="shots/ONBOARD-FORGOT-09.png"><img src="shots/ONBOARD-FORGOT-09.png" alt="Ảnh lỗi ONBOARD-FORGOT-09" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-FORGOT-10</b> – không tự chuyển sang SMS OTP khi Email OTP đạt giới hạn</summary>
+  <table>
+    <tr><th>Step</th><td>Step 2: Nhấn 'Gửi lại' để nhận mã EmailOTP mới</td></tr>
+    <tr><th>Expected</th><td>hiển thị &quot;button&quot;</td></tr>
+    <tr><th>Actual</th><td>disabled</td></tr>
+    <tr><th>Locator</th><td><code>getByRole('button', { name: /Gửi lại/ })</code></td></tr>
+  </table>
+  <a href="shots/ONBOARD-FORGOT-10.png"><img src="shots/ONBOARD-FORGOT-10.png" alt="Ảnh lỗi ONBOARD-FORGOT-10" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-KIDS-01</b> – đăng ký và thanh toán gói Galaxy Kids kèm thiết lập PIN</summary>
+  <table>
+    <tr><th>Step</th><td>Step 25: Chọn profile Galaxy Kids</td></tr>
+    <tr><th>Expected</th><td>/\/watch\/doraemon-stand-by-me/</td></tr>
+    <tr><th>Actual</th><td>&quot;https://web-sand.glxplay.io/browse&quot;</td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-KIDS-01.png"><img src="shots/ONBOARD-KIDS-01.png" alt="Ảnh lỗi ONBOARD-KIDS-01" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-01</b> – đăng ký và thanh toán gói Cao Cấp thành công, tự vào phim đã tương tác</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-01.png"><img src="shots/ONBOARD-PAY-01.png" alt="Ảnh lỗi ONBOARD-PAY-01" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-02</b> – đăng ký gói không có quyền xem phim đang tương tác thì không phát phim</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-02.png"><img src="shots/ONBOARD-PAY-02.png" alt="Ảnh lỗi ONBOARD-PAY-02" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-05</b> – đăng ký và thanh toán gói Siêu Việt thành công, tự vào phim đã tương tác</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-05.png"><img src="shots/ONBOARD-PAY-05.png" alt="Ảnh lỗi ONBOARD-PAY-05" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-06</b> – đăng ký và thanh toán gói Galaxy VIP thành công, tự vào phim đã tương tác</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-06.png"><img src="shots/ONBOARD-PAY-06.png" alt="Ảnh lỗi ONBOARD-PAY-06" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-07</b> – đăng ký và thanh toán gói lẻ Crunchyroll thành công, tự vào phim đã tương tác</summary>
+  <table>
+    <tr><th>Step</th><td>Step 16: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-07.png"><img src="shots/ONBOARD-PAY-07.png" alt="Ảnh lỗi ONBOARD-PAY-07" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-12</b> – bấm 'Để sau' ở màn thanh toán thành công thì không phát phim</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Để sau'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-12.png"><img src="shots/ONBOARD-PAY-12.png" alt="Ảnh lỗi ONBOARD-PAY-12" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-10</b> – đăng ký và thanh toán khi chọn tập phim gắn tag 'Đăng ký gói'</summary>
+  <table>
+    <tr><th>Step</th><td>Step 17: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-10.png"><img src="shots/ONBOARD-PAY-10.png" alt="Ảnh lỗi ONBOARD-PAY-10" loading="lazy"></a>
+</details>
+
+<details class="case">
+  <summary><b>ONBOARD-PAY-14</b> – đăng ký và thanh toán từ pop-up 'Hết lượt xem' của phim Freemium</summary>
+  <table>
+    <tr><th>Step</th><td>Step 18: Tại màn hình kết quả thanh toán, nhấn 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td></td></tr>
+    <tr><th>Actual</th><td></td></tr>
+    
+  </table>
+  <a href="shots/ONBOARD-PAY-14.png"><img src="shots/ONBOARD-PAY-14.png" alt="Ảnh lỗi ONBOARD-PAY-14" loading="lazy"></a>
+</details>
+
+<h3>Case qua (62)</h3>
+<ul><li><b>ONBOARD-SSO-08</b> – đăng nhập qua SSO từ Chi tiết phim khi SĐT đã map sẵn, bỏ qua thanh toán</li><li><b>ONBOARD-SSO-02</b> – đăng ký mới qua SSO không xuất phát từ phim, bỏ qua Email và Chọn gói</li><li><b>ONBOARD-SSO-07</b> – đăng ký mới qua SSO từ Chi tiết phim, SĐT chưa tồn tại, bỏ qua thanh toán</li><li><b>ONBOARD-SSO-09</b> – liên kết SSO vào tài khoản có sẵn từ Chi tiết phim, bỏ qua thanh toán</li><li><b>ONBOARD-ENTRY-01</b> – nút Thêm vào danh sách tại Spotlight dẫn vào luồng đăng nhập</li><li><b>ONBOARD-ENTRY-02</b> – nút Thêm vào danh sách tại Mini Hover Player dẫn vào luồng đăng nhập</li><li><b>ONBOARD-ENTRY-03</b> – nút 'Đăng ký/Đăng nhập để thanh toán' trong ngữ cảnh thanh toán dở dang</li><li><b>ONBOARD-ENTRY-04</b> – đăng ký từ Start Screen không thuộc ngữ cảnh thanh toán thì về thẳng Start Screen</li><li><b>ONBOARD-FORGOT-01</b> – chặn luồng Quên mật khẩu khi SĐT chưa có tài khoản</li><li><b>ONBOARD-FORGOT-02</b> – vào màn xác thực tài khoản (EmailOTP) khi tài khoản đã xác thực Email</li><li><b>ONBOARD-FORGOT-07</b> – hiển thị Popup hướng dẫn qua App (Web Desktop) khi tài khoản chưa xác thực Email</li><li><b>ONBOARD-FORGOT-03</b> – vào màn Đặt lại mật khẩu khi nhập đúng mã EmailOTP</li><li><b>ONBOARD-FORGOT-04</b> – màn hình xác thực tài khoản khi nhập sai mã EmailOTP</li><li><b>ONBOARD-FORGOT-05</b> – đặt mật khẩu mới thành công</li><li><b>ONBOARD-FORGOT-06</b> – lỗi khi mật khẩu mới và nhập lại mật khẩu không khớp</li><li><b>ONBOARD-FORGOT-11</b> – màn hình Xác thực SMS OTP khi nhập sai mã quá 5 lần</li><li><b>ONBOARD-KIDS-02</b> – đăng nhập tài khoản chưa có gói và thiết lập PIN Galaxy Kids lần đầu</li><li><b>ONBOARD-KIDS-04</b> – phát content khi đã có gói Galaxy Kids phù hợp</li><li><b>ONBOARD-KIDS-03</b> – không cần thiết lập lại PIN khi đã từng thiết lập trước đó</li><li><b>ONBOARD-KIDS-05</b> – không phát content khi chọn Profile không có quyền xem Galaxy Kids</li><li><b>ONBOARD-LOGIN-01</b> – đăng nhập thành công với SĐT và mật khẩu hợp lệ khi tài khoản đã có gói</li><li><b>ONBOARD-LOGIN-02</b> – đăng nhập thất bại khi nhập sai mật khẩu</li><li><b>ONBOARD-LOGIN-03</b> – chặn đăng nhập khi SĐT chưa đăng ký tài khoản</li><li><b>ONBOARD-LOGIN-04</b> – nhập SĐT thuộc tài khoản đang chờ xoá tại màn hình Đăng nhập</li><li><b>ONBOARD-LOGIN-05</b> – đăng nhập thành công khi tài khoản chưa có gói subscription</li><li><b>ONBOARD-PAY-17</b> – đăng ký và thuê phim TVOD thành công, tự vào phim đã tương tác</li><li><b>ONBOARD-PAY-18</b> – đăng nhập và thuê phim TVOD thành công, phát phim ở profile Mọt phim</li><li><b>ONBOARD-PAY-19</b> – thuê phim TVOD xong chọn profile không có quyền xem thì không phát phim</li><li><b>ONBOARD-PAY-20</b> – đã thuê phim này trước đó: hiện pop-up &quot;Bạn đã thuê phim&quot; và phát được phim</li><li><b>ONBOARD-PAY-21</b> – đã có gói bao gồm TVOD: hiện pop-up &quot;Bạn đã có gói&quot; và phát được phim</li><li><b>ONBOARD-PAY-22</b> – đã có gói phù hợp nhưng chọn profile không có quyền xem thì không phát phim TVOD</li><li><b>ONBOARD-PAY-23</b> – đăng ký và thanh toán gói Siêu Việt từ TVOD châu Á</li><li><b>ONBOARD-PAY-24</b> – đăng ký và thanh toán gói VIP từ TVOD Hollywood</li><li><b>ONBOARD-PAY-25</b> – đăng nhập và thanh toán gói Siêu Việt từ TVOD châu Á</li><li><b>ONBOARD-PAY-26</b> – đăng nhập và thanh toán gói VIP từ TVOD Hollywood</li><li><b>ONBOARD-PAY-03</b> – chọn profile không có quyền xem thì không phát phim</li><li><b>ONBOARD-PAY-04</b> – đăng nhập tài khoản chưa có gói, thanh toán Cao Cấp rồi phát phim đã tương tác</li><li><b>ONBOARD-PAY-13</b> – bấm 'Để sau' dù profile đã chọn có quyền xem thì không phát phim</li><li><b>ONBOARD-PAY-08</b> – phát content khi đã có gói lẻ Crunchyroll phù hợp</li><li><b>ONBOARD-PAY-09</b> – đã có gói Cao Cấp nhưng mua gói Crunchyroll chưa sở hữu thì hiện xác nhận thanh toán</li><li><b>ONBOARD-PAY-11</b> – phát phim khi đã có gói Cao Cấp phù hợp với phim đã tương tác</li><li><b>ONBOARD-PAY-15</b> – thanh toán gói từ entry point không gắn content cụ thể (nút 'Đăng ký gói' trên Navigation Bar)</li><li><b>ONBOARD-PAY-16</b> – tự động đăng nhập khi thoát luồng thanh toán sau khi tạo tài khoản mới</li><li><b>ONBOARD-REG-10</b> – đăng ký thành công trong ngữ cảnh thanh toán, bỏ qua Email và quay lại bước thanh toán</li><li><b>ONBOARD-FORGOT-08</b> – quên mật khẩu ở ngữ cảnh thanh toán dở dang rồi quay lại màn xác nhận thanh toán</li><li><b>ONBOARD-REG-01</b> – đăng ký tài khoản mới thành công với SĐT và mật khẩu hợp lệ</li><li><b>ONBOARD-REG-02</b> – lỗi khi mật khẩu và nhập lại mật khẩu không khớp</li><li><b>ONBOARD-REG-03</b> – luồng Đăng ký khi nhập SĐT đã có tài khoản</li><li><b>ONBOARD-REG-04</b> – nhập SĐT thuộc tài khoản đang chờ xoá tại màn hình Đăng ký</li><li><b>ONBOARD-REG-05</b> – gửi EmailOTP khi nhập email hợp lệ ở màn hình nhập Email</li><li><b>ONBOARD-REG-06</b> – chặn khi nhập Email đã được đăng ký bởi tài khoản khác</li><li><b>ONBOARD-REG-09</b> – nút 'Để sau' tại màn hình nhập Email</li><li><b>ONBOARD-REG-07</b> – liên kết Email thành công khi nhập đúng mã EmailOTP</li><li><b>ONBOARD-REG-08</b> – màn hình EmailOTP khi nhập sai mã</li><li><b>ONBOARD-REG-11</b> – mã EmailOTP cũ bị vô hiệu hoá sau khi nhấn 'Gửi lại mã xác thực'</li><li><b>ONBOARD-SSO-01</b> – đăng nhập qua SSO khi SĐT đã map sẵn provider, chuyển thẳng Lobby</li><li><b>ONBOARD-SSO-03</b> – liên kết SSO vào tài khoản có sẵn, đăng nhập thành công vào Lobby</li><li><b>ONBOARD-SSO-04</b> – nhập sai mật khẩu khi liên kết SSO báo lỗi, không liên kết tài khoản</li><li><b>ONBOARD-SSO-05</b> – liên kết thêm provider Google vào SĐT đã liên kết Apple, không báo lỗi</li><li><b>ONBOARD-SSO-06</b> – chặn liên kết SĐT đã liên kết cùng provider ở tài khoản khác</li><li><b>ONBOARD-SSO-10</b> – đóng tab giữa chừng tại màn thiết lập mật khẩu không tạo tài khoản mới</li><li><b>ONBOARD-SSO-11</b> – SĐT thuộc tài khoản chờ xoá khi liên kết SSO hiển thị trang Khôi phục tài khoản</li></ul>
+
+</section>
+
+<section id="PLAY">
+<h2 class="suite">Bộ 2 · Phát phim theo quyền xem gói (PLAY)</h2>
+<p class="mut">Nguồn: Confluence QT - TC Phát phim theo quyền xem gói (đã đăng nhập) (2)</p>
+<div class="kpi"><div><b class="ok">31</b>Qua</div><div><b class="bad">0</b>Đỏ</div><div><b>0</b>Hạ tầng</div><div><b>0</b>Bỏ qua</div><div><b>3</b>Chưa làm / N/A</div></div>
+<h3>Theo nhóm</h3>
+<table><tr><td>Quảng cáo</td><td>4/4</td><td>ổn định</td></tr><tr><td>Nền tảng</td><td>1/1</td><td>ổn định</td></tr><tr><td>Nhóm nội dung</td><td>5/5</td><td>ổn định</td></tr><tr><td>Phát từ tập bất kỳ</td><td>1/1</td><td>ổn định</td></tr><tr><td>Điều khiển Player</td><td>7/7</td><td>ổn định</td></tr><tr><td>Quyền xem theo gói</td><td>7/7</td><td>ổn định</td></tr><tr><td>Nhiều gói cùng lúc</td><td>6/6</td><td>ổn định</td></tr></table>
+<h3>Case đỏ (0) – web khác test case</h3>
+<p class="ok">Không có case đỏ.</p>
+
+<h3>Case qua (31)</h3>
+<ul><li><b>PLAY-ADS-01</b> – hiển thị quảng cáo khi phát phim GP với tài khoản Freemium</li><li><b>PLAY-ADS-03</b> – hiển thị quảng cáo khi phát phim GP với gói Cao Cấp có Quảng cáo</li><li><b>PLAY-ADS-04</b> – KHÔNG hiển thị quảng cáo khi phát phim GP với gói Cao Cấp thường</li><li><b>PLAY-ADS-05</b> – KHÔNG hiển thị quảng cáo khi xem ở profile Galaxy Kids/Trẻ em dù gói gốc có quảng cáo</li><li><b>PLAY-PLATFORM-02</b> – chặn phát phim với gói Mobile khi truy cập trên Web</li><li><b>PLAY-CONTENT-01</b> – phát phim Crunchyroll thành công với gói lẻ Crunchyroll</li><li><b>PLAY-CONTENT-02</b> – chặn phát phim Galaxy Play khi chỉ có gói lẻ Crunchyroll</li><li><b>PLAY-CONTENT-03</b> – phát phim Galaxy Kids thành công với gói Galaxy Kids</li><li><b>PLAY-CONTENT-04</b> – phát phim TVOD Châu Á thành công với Tấm Vé Quyền Năng</li><li><b>PLAY-CONTENT-05</b> – phát phim thành công cả 2 nhóm nội dung với gói bundle Siêu Việt Crunchyroll</li><li><b>PLAY-PLAYBACK-01</b> – phát phim thành công khi chọn xem từ 1 tập bất kỳ trong phim bộ</li><li><b>PLAY-CONTROL-01</b> – chọn tập phim khác từ danh sách trong Player</li><li><b>PLAY-CONTROL-02</b> – chuyển sang tập tiếp theo từ Player</li><li><b>PLAY-CONTROL-03</b> – bỏ qua đoạn giới thiệu bằng nút Skip Intro</li><li><b>PLAY-CONTROL-04</b> – chuyển tập qua marker chuyển tập cuối tập</li><li><b>PLAY-CONTROL-05</b> – tua nhanh phim bằng thanh tiến trình</li><li><b>PLAY-CONTROL-06</b> – gửi phản hồi lỗi thành công trong Player</li><li><b>PLAY-CONTROL-07</b> – thay đổi tốc độ phát phim</li><li><b>PLAY-ENTITLEMENT-01</b> – phát phim Freemium thành công trong giới hạn lượt xem miễn phí</li><li><b>PLAY-ENTITLEMENT-02</b> – chặn phát phim khi tài khoản Freemium đã hết lượt xem miễn phí</li><li><b>PLAY-ENTITLEMENT-03</b> – phát phim thành công với gói Cao Cấp</li><li><b>PLAY-ENTITLEMENT-04</b> – chặn phát phim TVOD Châu Á khi gói Cao Cấp không đủ quyền xem</li><li><b>PLAY-ENTITLEMENT-05</b> – phát phim TVOD Châu Á thành công với gói Siêu Việt</li><li><b>PLAY-ENTITLEMENT-06</b> – chặn phát phim TVOD Hollywood khi gói Siêu Việt không đủ quyền xem</li><li><b>PLAY-ENTITLEMENT-07</b> – phát phim TVOD Hollywood thành công với gói Galaxy VIP</li><li><b>PLAY-MIX-01</b> – phát phim cả 2 nhóm nội dung với gói Cao Cấp + Crunchyroll</li><li><b>PLAY-MIX-02</b> – phát phim cả 2 nhóm nội dung với gói Siêu Việt + Galaxy Kids</li><li><b>PLAY-MIX-03</b> – phát phim cả 3 nhóm nội dung với gói Galaxy VIP + Crunchyroll + Galaxy Kids</li><li><b>PLAY-MIX-04</b> – chặn phát phim Crunchyroll khi tài khoản chỉ có gói Cao Cấp + Galaxy Kids</li><li><b>PLAY-MIX-05</b> – tài khoản gói Crunchyroll + Galaxy Kids vẫn phát được phim Freemium của Galaxy Play</li><li><b>PLAY-MIX-06</b> – chặn phát phim Galaxy Play trả phí khi tài khoản chỉ có gói Crunchyroll + Galaxy Kids</li></ul>
+<h3>Chưa làm / bỏ qua / không áp dụng cho Web</h3><ul><li><b>PLAY-ENTITLEMENT-08</b> – N/A - nền tảng MOBILE_APP (Appium), không thuộc Web</li><li><b>PLAY-ADS-02</b> – N/A - nền tảng MOBILE_APP (Appium), không thuộc Web</li><li><b>PLAY-PLATFORM-01</b> – N/A - nền tảng MOBILE_APP (Appium), không thuộc Web</li></ul>
+</section>
+
+<section id="PAY">
+<h2 class="suite">Bộ 3 · Thanh toán SVOD/TVOD - đã đăng nhập (PAY)</h2>
+<p class="mut">Nguồn: Confluence QT - TC Thanh toán SVOD/TVOD (đã đăng nhập) (2)</p>
+<div class="kpi"><div><b class="ok">20</b>Qua</div><div><b class="bad">1</b>Đỏ</div><div><b>0</b>Hạ tầng</div><div><b>8</b>Bỏ qua</div><div><b>0</b>Chưa làm / N/A</div></div>
+<h3>Theo nhóm</h3>
+<table><tr><td>Mua/nâng cấp từ trang Tài khoản</td><td>2/6</td><td>có case bỏ qua</td></tr><tr><td>Mua gói từ phim</td><td>11/13</td><td>1 case fail</td></tr><tr><td>Thuê phim TVOD</td><td>7/10</td><td>có case bỏ qua</td></tr></table>
+<h3>Case đỏ (1) – web khác test case</h3>
+
+<details class="case">
+  <summary><b>PAY-MOVIE-04</b> – không phát phim Galaxy Play khi mua gói lẻ Crunchyroll (khác nhóm nội dung)</summary>
+  <table>
+    <tr><th>Step</th><td>Step 6: Tại màn hình kết quả thanh toán, bấm 'Xem phim ngay'</td></tr>
+    <tr><th>Expected</th><td>/\/browse/</td></tr>
+    <tr><th>Actual</th><td>&quot;https://web-sand.glxplay.io/subs/plan&quot;</td></tr>
+    
+  </table>
+  <a href="shots/PAY-MOVIE-04.png"><img src="shots/PAY-MOVIE-04.png" alt="Ảnh lỗi PAY-MOVIE-04" loading="lazy"></a>
+</details>
+
+<h3>Case qua (20)</h3>
+<ul><li><b>PAY-GEN-01</b> – mua gói mới thành công từ trang Tài khoản</li><li><b>PAY-MOVIE-01</b> – mua gói Cao Cấp thành công từ phim Galaxy Play</li><li><b>PAY-TVOD-01</b> – thuê phim TVOD Châu Á thành công</li><li><b>PAY-TVOD-04</b> – phát phim khi đã có gói bao gồm quyền xem TVOD</li><li><b>PAY-GEN-05</b> – nâng cấp gói Cao Cấp lên Siêu Việt thành công từ trang Tài khoản</li><li><b>PAY-MOVIE-11</b> – mua gói từ pop-up hết lượt xem Freemium</li><li><b>PAY-MOVIE-13</b> – bấm &quot;Để sau&quot; tại pop-up hết lượt xem Freemium</li><li><b>PAY-MOVIE-02</b> – mua gói Siêu Việt thành công từ phim Galaxy Play</li><li><b>PAY-MOVIE-03</b> – mua gói Galaxy VIP thành công từ phim Galaxy Play</li><li><b>PAY-MOVIE-05</b> – mua gói lẻ Crunchyroll thành công từ phim Crunchyroll</li><li><b>PAY-MOVIE-10</b> – mua thêm gói lẻ Crunchyroll khi đã có gói Cao Cấp</li><li><b>PAY-TVOD-02</b> – thuê phim TVOD Hollywood thành công</li><li><b>PAY-TVOD-03</b> – phát phim khi đã thuê phim TVOD này trước đó</li><li><b>PAY-TVOD-05</b> – mua gói Siêu Việt (SVOD upsell) tại trang Upsell TVOD Châu Á</li><li><b>PAY-TVOD-06</b> – mua gói Galaxy VIP (SVOD upsell) tại trang Upsell TVOD Hollywood</li><li><b>PAY-TVOD-09</b> – phải thuê riêng phim TVOD Hollywood dù đã có gói Siêu Việt</li><li><b>PAY-MOVIE-07</b> – mua gói Galaxy Kids kèm thiết lập PIN thành công</li><li><b>PAY-MOVIE-12</b> – mua gói Galaxy Kids từ pop-up hết lượt xem Freemium kèm thiết lập PIN lần đầu</li><li><b>PAY-MOVIE-08</b> – không cần thiết lập lại PIN khi đã từng thiết lập trước đó</li><li><b>PAY-MOVIE-18</b> – mua gói Galaxy Kids từ pop-up hết lượt xem Freemium khi đã từng thiết lập PIN</li></ul>
+<h3>Chưa làm / bỏ qua / không áp dụng cho Web</h3><ul><li><b>PAY-GEN-02</b> – màn hình thanh toán thất bại khi bấm &quot;Thử lại&quot; (không xuất phát từ phim) (bỏ qua khi chạy)</li><li><b>PAY-GEN-03</b> – màn hình thanh toán thất bại khi bấm &quot;Để sau&quot; (không xuất phát từ phim) (bỏ qua khi chạy)</li><li><b>PAY-GEN-04</b> – đổi phương thức thanh toán tại pop-up xác nhận (không xuất phát từ phim) (bỏ qua khi chạy)</li><li><b>PAY-GEN-06</b> – nâng cấp từ gói lẻ lên gói bundle Siêu Việt Crunchyroll (bỏ qua khi chạy)</li><li><b>PAY-MOVIE-06</b> – mua gói bundle Siêu Việt Crunchyroll thành công (bỏ qua khi chạy)</li><li><b>PAY-TVOD-07</b> – thanh toán TVOD thất bại, bấm &quot;Thử lại&quot; (bỏ qua khi chạy)</li><li><b>PAY-TVOD-08</b> – thanh toán TVOD thất bại, bấm &quot;Để sau&quot; (bỏ qua khi chạy)</li><li><b>PAY-TVOD-10</b> – phải thuê riêng phim TVOD Hollywood dù đã có gói bundle Siêu Việt Crunchyroll (bỏ qua khi chạy)</li></ul>
+</section>
+</body></html>
